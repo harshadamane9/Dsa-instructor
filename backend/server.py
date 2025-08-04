@@ -97,11 +97,14 @@ async def root():
 @app.post("/api/chat", response_model=ChatResponse)
 async def chat_with_instructor(chat_request: ChatMessage):
     try:
+        print(f"Received chat request: {chat_request}")
+        
         # Generate session ID if not provided
         session_id = chat_request.session_id or str(uuid.uuid4())
         
         # Check if message is DSA-related
         is_dsa = is_dsa_related(chat_request.message)
+        print(f"Is DSA related: {is_dsa}")
         
         # Create system message based on topic relevance
         system_message = create_system_message(is_dsa)
@@ -118,6 +121,7 @@ async def chat_with_instructor(chat_request: ChatMessage):
         
         # Get response from Gemini
         response = await chat.send_message(user_message)
+        print(f"Gemini response: {response}")
         
         # Store in database
         chat_doc = {
@@ -137,6 +141,9 @@ async def chat_with_instructor(chat_request: ChatMessage):
         )
         
     except Exception as e:
+        print(f"Error in chat endpoint: {str(e)}")
+        import traceback
+        traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Error processing chat: {str(e)}")
 
 @app.get("/api/chat-history/{session_id}")
