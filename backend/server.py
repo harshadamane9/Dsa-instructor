@@ -27,7 +27,7 @@ chat_collection = db.chats
 message_collection = db.messages
 
 # Gemini API setup
-GEMINI_API_KEY = "AIzaSyD6c8nkmTgVEsw3treQPxguh4bmMhSP1Ag"
+GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY')
 
 # Pydantic models
 class ChatMessage(BaseModel):
