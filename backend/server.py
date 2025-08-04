@@ -33,7 +33,7 @@ GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY')
 # Pydantic models
 class ChatMessage(BaseModel):
     message: str
-    session_id: str = None
+    session_id: Optional[str] = None
 
 class ChatResponse(BaseModel):
     response: str
